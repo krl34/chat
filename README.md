@@ -596,7 +596,7 @@ user 4	|Самый полный пример: база данных H2 + Hiberna
 Учётные данные тестовых пользователей
 Созданы автоматически при старте приложения в config/AppInitializer.java.
 
-Роль |	Email  (логин) |	Пароль
+Роль ||	Email  (логин) ||	Пароль
 SUPER_ADMIN	| superadmin@example.com |	password
 ADMIN	| admin@example.com | 	password
 USER | 	user@example.com |	password
