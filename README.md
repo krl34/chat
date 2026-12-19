@@ -550,3 +550,69 @@ public class SecurityInitializer {
     ответы на контрольные вопросы.
 
 Итог: к концу занятия 8 у вас есть полноценное индивидуальное веб-приложение — CRUD на вашу тему + аутентификация и разграничение доступа.
+
+
+Лекция 7 — кратко:
+Spring берёт на себя создание объектов и их связывание (IoC/DI). 
+Spring Boot добавляет автонастройку и встроенный сервер — приложение запускается через main() без XML. 
+Слои: Controller (принимает запрос) → Service (бизнес-логика) → Repository (доступ к БД через JpaRepository). 
+Thymeleaf связывает HTML с данными (th:each, th:field). 
+Spring Security разграничивает доступ по ролям (USER/ADMIN).
+
+Практика 7: 
+Каждый создаёт свой CRUD-проект (своя тема из списка 27) — Entity + Repository + Service + Controller + Thymeleaf-страница + собственный CSS.
+
+Практика 8: 
+В этом же проекте добавляются регистрация, вход и роли — USER только просматривает, ADMIN редактирует.
+
+
+
+
+
+
+
+
+
+
+Краткое объяснение примеров user 1–4 
+Пример|	Что показывает
+user 1|	Простейший пример: @RestController возвращает обычный текст напрямую (“Hello Ali”) без HTML-страницы — разница между @RestController и @Controller.
+user 2	|Используется @Controller + Thymeleaf: метод возвращает имя HTML-файла (helllllllloooooo aliiiiiiiii.html) из папки templates, а не текст напрямую. Обратите внимание: имя класса hellocontroller начинается со строчной буквы, что нарушает соглашение об именовании классов в Java (имя класса должно начинаться с заглавной буквы).
+user 3|	Добавляется настоящий Thymeleaf: динамические данные передаются через Model (текущий день недели) и отображаются на странице через th:text="${today}" — первый пример связи данных с сервера со страницей.
+user 4	|Самый полный пример: база данных H2 + Hibernate целиком — Student (Entity) → StudentRepository (JpaRepository) → StudentService (бизнес-логика) → StudentController (отображает таблицу студентов) + AppInit, который автоматически заполняет данные при старте через @PostConstruct. Этот пример полностью повторяет архитектуру практического занятия 7 (Entity→Repository→Service→Controller→Thymeleaf).
+
+
+
+
+
+
+
+
+
+
+
+
+Роли в проекте Security 
+Учётные данные тестовых пользователей
+Созданы автоматически при старте приложения в config/AppInitializer.java.
+
+Роль |	Email  (логин) |	Пароль
+SUPER_ADMIN	| superadmin@example.com |	password
+ADMIN	| admin@example.com | 	password
+USER | 	user@example.com |	password
+
+Права доступа по ролям
+Настроены в config/SecurityConfig.java и аннотациях @PreAuthorize в контроллерах.
+
+Роль|	Доступ
+USER|	Только просмотр /api/students
+ADMIN|	Просмотр + изменение студентов /api/students/**
+
+SUPER_ADMIN	Всё, что ADMIN, + управление пользователями /users и /api/users (просмотр, смена ролей, удаление) — UserWebController.java и UserRestController.java
+Коротко
+USER — только смотрит; ADMIN — смотрит и управляет студентами; SUPER_ADMIN — управляет ещё и самими пользователями (назначает роли, удаляет учётные записи).
+
+
+
+
+
