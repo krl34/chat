@@ -575,11 +575,11 @@ Spring Security разграничивает доступ по ролям (USER/
 
 
 Краткое объяснение примеров user 1–4 
-Пример|	Что показывает
-user 1|	Простейший пример: @RestController возвращает обычный текст напрямую (“Hello Ali”) без HTML-страницы — разница между @RestController и @Controller.
-user 2	|Используется @Controller + Thymeleaf: метод возвращает имя HTML-файла (helllllllloooooo aliiiiiiiii.html) из папки templates, а не текст напрямую. Обратите внимание: имя класса hellocontroller начинается со строчной буквы, что нарушает соглашение об именовании классов в Java (имя класса должно начинаться с заглавной буквы).
-user 3|	Добавляется настоящий Thymeleaf: динамические данные передаются через Model (текущий день недели) и отображаются на странице через th:text="${today}" — первый пример связи данных с сервера со страницей.
-user 4	|Самый полный пример: база данных H2 + Hibernate целиком — Student (Entity) → StudentRepository (JpaRepository) → StudentService (бизнес-логика) → StudentController (отображает таблицу студентов) + AppInit, который автоматически заполняет данные при старте через @PostConstruct. Этот пример полностью повторяет архитектуру практического занятия 7 (Entity→Repository→Service→Controller→Thymeleaf).
+|Пример|	Что показывает|
+|user 1|	Простейший пример: @RestController возвращает обычный текст напрямую (“Hello Ali”) без HTML-страницы — разница между @RestController и @Controller.|
+|user 2	|Используется @Controller + Thymeleaf: метод возвращает имя HTML-файла (helllllllloooooo aliiiiiiiii.html) из папки templates, а не текст напрямую. Обратите внимание: имя класса hellocontroller начинается со строчной буквы, что нарушает соглашение об именовании классов в Java (имя класса должно начинаться с заглавной буквы).|
+|user 3|	Добавляется настоящий Thymeleaf: динамические данные передаются через Model (текущий день недели) и отображаются на странице через th:text="${today}" — первый пример связи данных с сервера со страницей.|
+|user 4	|Самый полный пример: база данных H2 + Hibernate целиком — Student (Entity) → StudentRepository (JpaRepository) → StudentService (бизнес-логика) → StudentController (отображает таблицу студентов) + AppInit, который автоматически заполняет данные при старте через @PostConstruct. Этот пример полностью повторяет архитектуру практического занятия 7 (Entity→Repository→Service→Controller→Thymeleaf).|
 
 
 
@@ -605,9 +605,10 @@ user 4	|Самый полный пример: база данных H2 + Hiberna
 Права доступа по ролям
 Настроены в config/SecurityConfig.java и аннотациях @PreAuthorize в контроллерах.
 
-Роль|	Доступ
-USER|	Только просмотр /api/students
-ADMIN|	Просмотр + изменение студентов /api/students/**
+|Роль|	Доступ|
+|---|---|
+|USER|	Только просмотр /api/students|
+|ADMIN|	Просмотр + изменение студентов /api/students/**|
 
 SUPER_ADMIN	Всё, что ADMIN, + управление пользователями /users и /api/users (просмотр, смена ролей, удаление) — UserWebController.java и UserRestController.java
 Коротко
