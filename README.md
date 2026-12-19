@@ -618,6 +618,7 @@ USER — только смотрит; ADMIN — смотрит и управля
 
 Должно быть на http://localhost:8080/
 
+Сайт по string — https://start.spring.io/
 
 
 
